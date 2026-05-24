@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voucher Hub Premium - Gyftr Mock Order History</title>
+  
+  <!-- Modern Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #07060B;
+      --card-bg: rgba(18, 17, 28, 0.7);
+      --border: rgba(139, 92, 246, 0.15);
+      --border-glow: rgba(139, 92, 246, 0.4);
+      --text: #F3F4F6;
+      --text-dim: #9CA3AF;
+      
+      /* Harmonized brand accent colors */
+      --color-amazon: #FF9900;
+      --color-amazonfresh: #10B981;
+      --color-flipkart: #2874F0;
+      --color-zepto: #7C3AED;
+      --color-blinkit: #FBBF24;
+      --color-swiggy: #FC8019;
+      --color-zomato: #CB202D;
+      --color-myntra: #FF3F6C;
+      --color-nykaa: #FC2779;
+      --color-ajio: #2C3E50;
+      --color-bigbasket: #84C225;
+      --color-bookmyshow: #DF183E;
+      --color-makemytrip: #0084FF;
+      --color-uber: #000000;
+      --color-ola: #A3D82A;
+      --color-dominos: #00649E;
+      --color-starbucks: #00704A;
+      --color-croma: #00E5FF;
+      --color-reliance: #0A2240;
+      --color-decathlon: #0082C3;
+      --color-tatacliq: #DA1C5C;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 5% 10%, rgba(139, 92, 246, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 95% 85%, rgba(99, 102, 241, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.02) 0%, transparent 50%);
+      background-attachment: fixed;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    /* Header Styling */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    
+    .lab-btn {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      color: #C4B5FD;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 10px 18px;
+      border-radius: 12px;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .lab-btn:hover {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%);
+      border-color: #8B5CF6;
+      color: #FFF;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(139, 92, 246, 0.15);
+    }
+    
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(139, 92, 246, 0.25);
+    }
+
+    .brand-logo svg {
+      width: 24px;
+      height: 24px;
+      color: white;
+    }
+
+    .brand-text h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #FFF 0%, #C4B5FD 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-text p {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 1px;
+    }
+
+    .meta-badge {
+      background: rgba(139, 92, 246, 0.1);
+      border: 1px solid rgba(139, 92, 246, 0.25);
+      color: #C4B5FD;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-badge span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 8px #10B981;
+    }
+
+    /* Sub-header instruction banner */
+    .instruction-banner {
+      background: linear-gradient(90deg, rgba(139, 92, 246, 0.08) 0%, rgba(99, 102, 241, 0.08) 100%);
+      border: 1px solid var(--border-glow);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      backdrop-filter: blur(10px);
+      line-height: 1.4;
+    }
+
+    .instruction-banner h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #FFF;
+      margin-bottom: 4px;
+    }
+
+    .instruction-banner p {
+      font-size: 12px;
+      color: #C4B5FD;
+    }
+
+    /* Grid Section */
+    .section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #FFF;
+    }
+
+    .section-title::before {
+      content: '';
+      display: block;
+      width: 4px;
+      height: 18px;
+      border-radius: 2px;
+      background: #8B5CF6;
+    }
+
+    .ticket-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    /* Ticket Card Component */
+    .ticket-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(15px);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .ticket-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-glow);
+      box-shadow: 0 12px 30px rgba(139, 92, 246, 0.12);
+    }
+
+    /* Digital Coupon Ticket punchout holes */
+    .ticket-card::before, .ticket-card::after {
+      content: '';
+      position: absolute;
+      top: 110px;
+      width: 14px;
+      height: 14px;
+      background-color: var(--bg);
+      border-radius: 50%;
+      z-index: 10;
+    }
+    
+    .ticket-card::before {
+      left: -7px;
+      box-shadow: inset -2px 0 0 rgba(139, 92, 246, 0.1);
+    }
+
+    .ticket-card::after {
+      right: -7px;
+      box-shadow: inset 2px 0 0 rgba(139, 92, 246, 0.1);
+    }
+
+    /* Ticket Header */
+    .ticket-header {
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 110px;
+      border-bottom: 1px dashed rgba(138, 92, 246, 0.15);
+    }
+
+    .brand-icon-wrapper {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Outfit', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .voucher-details h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFF;
+      text-align: right;
+      margin-bottom: 2px;
+    }
+
+    .voucher-details p {
+      font-size: 10px;
+      color: var(--text-dim);
+      text-align: right;
+    }
+
+    .voucher-value {
+      font-family: 'Outfit', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: #FFF;
+      margin-top: 2px;
+    }
+
+    /* Ticket Body */
+    .ticket-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+    }
+
+    .info-label {
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+
+    .info-value {
+      font-weight: 600;
+      color: #FFF;
+    }
+
+    .code-container {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #C4B5FD;
+      margin-top: 4px;
+    }
+
+    .copy-btn {
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      cursor: pointer;
+      padding: 2px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      color: #FFF;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .pin-container {
+      background: rgba(16, 185, 129, 0.04);
+      border: 1px solid rgba(16, 185, 129, 0.12);
+      border-radius: 8px;
+      padding: 7px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: monospace;
+      font-size: 12px;
+      color: #10B981;
+    }
+
+    .expiry-tag {
+      font-size: 9px;
+      font-weight: 700;
+      color: #EF4444;
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.15);
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    .no-pin {
+      color: var(--text-dim);
+      font-style: italic;
+      font-size: 10.5px;
+    }
+
+    /* Brand Logo Gradients */
+    .brand-amzn { background: linear-gradient(135deg, var(--color-amazon) 0%, #FFB84D 100%); }
+    .brand-amznfresh { background: linear-gradient(135deg, var(--color-amazonfresh) 0%, #34D399 100%); }
+    .brand-flipkart { background: linear-gradient(135deg, var(--color-flipkart) 0%, #689FFA 100%); }
+    .brand-zepto { background: linear-gradient(135deg, var(--color-zepto) 0%, #A78BFA 100%); }
+    .brand-blinkit { background: linear-gradient(135deg, var(--color-blinkit) 0%, #FDE047 100%); color: #000 !important; }
+    .brand-swiggy { background: linear-gradient(135deg, var(--color-swiggy) 0%, #FF9E59 100%); }
+    .brand-zomato { background: linear-gradient(135deg, var(--color-zomato) 0%, #E25864 100%); }
+    .brand-myntra { background: linear-gradient(135deg, var(--color-myntra) 0%, #FF7CA3 100%); }
+    .brand-nykaa { background: linear-gradient(135deg, var(--color-nykaa) 0%, #FF60A2 100%); }
+    .brand-ajio { background: linear-gradient(135deg, var(--color-ajio) 0%, #4D647A 100%); }
+    .brand-bigbasket { background: linear-gradient(135deg, var(--color-bigbasket) 0%, #A5E445 100%); }
+    .brand-bookmyshow { background: linear-gradient(135deg, var(--color-bookmyshow) 0%, #FC4E72 100%); }
+    .brand-makemytrip { background: linear-gradient(135deg, var(--color-makemytrip) 0%, #4DABFF 100%); }
+    .brand-uber { background: linear-gradient(135deg, var(--color-uber) 0%, #2D2D2D 100%); }
+    .brand-ola { background: linear-gradient(135deg, var(--color-ola) 0%, #C4EE5F 100%); color: #000 !important; }
+    .brand-dominos { background: linear-gradient(135deg, var(--color-dominos) 0%, #20A2EE 100%); }
+    .brand-starbucks { background: linear-gradient(135deg, var(--color-starbucks) 0%, #1FA97D 100%); }
+    .brand-croma { background: linear-gradient(135deg, #00A6BB 0%, var(--color-croma) 100%); color: #000 !important; }
+    .brand-reliance { background: linear-gradient(135deg, var(--color-reliance) 0%, #153965 100%); }
+    .brand-decathlon { background: linear-gradient(135deg, var(--color-decathlon) 0%, #4DB0E6 100%); }
+    .brand-tatacliq { background: linear-gradient(135deg, var(--color-tatacliq) 0%, #FC568D 100%); }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="6" width="18" height="12" rx="3" stroke-width="2"/>
+            <circle cx="12" cy="12" r="2"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Gyftr Premium Voucher Hub</h1>
+          <p>Mock Digital Delivery Dashboard containing purchased brand vouchers & claim codes.</p>
+        </div>
+      </div>
+      
+      <div class="header-actions">
+        <a href="mock_redeem_portal.html" class="lab-btn">
+          <svg viewBox="0 0 24 24" fill="none" width="14" height="14" stroke="currentColor" stroke-width="2.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+          Redemption Lab
+        </a>
+        <div class="meta-badge">
+          <span></span> Top 21 Indian E-Commerce Brands Active
+        </div>
+      </div>
+    </header>
+
+    <!-- Instruction Banner -->
+    <div class="instruction-banner">
+      <h2>🔥 Smart AI Scraping Environment Ready</h2>
+      <p>Open your <b>AutoFill Coupons Extension</b> from the toolbar, make sure Settings are configured and marked <b>ONLINE</b>, and click <b>Scrape Page</b> to capture and sync all 21 vouchers below concurrently using the Gemini Flash Lite AI parser!</p>
+    </div>
+
+    <!-- Active Purchases Grid -->
+    <div class="section-title">Purchased Vouchers & Gift Cards (21 Items)</div>
+    
+    <div class="ticket-grid">
+      
+      <!-- 1. Amazon Pay -->
+      <div class="ticket-card">
+        <div class="ticket-header">
+          <div class="brand-icon-wrapper brand-amzn">AP</div>
+          <div class="voucher-details">
+            <h3>Amazon Pay Gift Card</h3>
+            <p>Order: #GYF-903482</p>
+            <div class="voucher-value">₹2,000</div>
+          </div>
+        </div>
+        <div class="ticket-body">
+          <div class="info-row"><span class="info-label">Issuer</span><span class="info-value">Amazon Pay India</span></div>
+          <div class="info-row"><span class="info-label">Expiry Date</span><span class="expiry-tag">Expires: 2026-12-31</span></div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Voucher Code</span>
+            <div class="code-container">
+              <span>AMZN-PAY-9830-XPO</span>
+              <button class="copy-btn" onclick="navigator.clipboard.writeText('AMZN-PAY-9830-XPO'); alert('Copied!')">
+                <svg viewBox="0 0 24 24" fill="none" width="11" height="11" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Security PIN</span>
+            <div class="pin-container"><span>PIN: 8492</span><span class="expiry-tag" style="background:rgba(16, 185, 129, 0.08); border-color:rgba(16,185,129,0.15); color:#10B981;">Secure PIN</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Amazon Fresh -->
+      <div class="ticket-card">
+        <div class="ticket-header">
+          <div class="brand-icon-wrapper brand-amznfresh">AF</div>
+          <div class="voucher-details">
+            <h3>Amazon Fresh Grocery Voucher</h3>
+            <p>Order: #GYF-382910</p>
+            <div class="voucher-value">₹500</div>
+          </div>
+        </div>
+        <div class="ticket-body">
+          <div class="info-row"><span class="info-label">Issuer</span><span class="info-value">Amazon Fresh Retail</span></div>
+          <div class="info-row"><span class="info-label">Expiry Date</span><span class="expiry-tag">Expires: 2026-09-30</span></div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Voucher Code</span>
+            <div class="code-container">
+              <span>FRSH-AMZN-2938-QZW</span>
+              <button class="copy-btn" onclick="navigator.clipboard.writeText('FRSH-AMZN-2938-QZW'); alert('Copied!')">
+                <svg viewBox="0 0 24 24" fill="none" width="11" height="11" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Security PIN</span>
+            <div class="pin-container"><span>PIN: 4815</span><span class="expiry-tag" style="background:rgba(16, 185, 129, 0.08); border-color:rgba(16,185,129,0.15); color:#10B981;">Secure PIN</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Flipkart -->
+      <div class="ticket-card">
+        <div class="ticket-header">
+          <div class="brand-icon-wrapper brand-flipkart">FK</div>
+          <div class="voucher-details">
+            <h3>Flipkart e-Gift Card</h3>
+            <p>Order: #GYF-102948</p>
+            <div class="voucher-value">₹1,000</div>
+          </div>
+        </div>
+        <div class="ticket-body">
+          <div class="info-row"><span class="info-label">Issuer</span><span class="info-value">Flipkart Internet Ltd</span></div>
+          <div class="info-row"><span class="info-label">Expiry Date</span><span class="expiry-tag">Expires: 2026-11-30</span></div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Voucher Code</span>
+            <div class="code-container">
+              <span>FLIP-EGC2-8391-ZWV</span>
+              <button class="copy-btn" onclick="navigator.clipboard.writeText('FLIP-EGC2-8391-ZWV'); alert('Copied!')">
+                <svg viewBox="0 0 24 24" fill="none" width="11" height="11" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Security PIN</span>
+            <div class="pin-container"><span>PIN: 3702</span><span class="expiry-tag" style="background:rgba(16, 185, 129, 0.08); border-color:rgba(16,185,129,0.15); color:#10B981;">Secure PIN</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Zepto -->
+      <div class="ticket-card">
+        <div class="ticket-header">
+          <div class="brand-icon-wrapper brand-zepto">ZP</div>
+          <div class="voucher-details">
+            <h3>Zepto Pass Membership</h3>
+            <p>Order: #GYF-583294</p>
+            <div class="voucher-value">₹149</div>
+          </div>
+        </div>
+        <div class="ticket-body">
+          <div class="info-row"><span class="info-label">Issuer</span><span class="info-value">Zepto Deliveries</span></div>
+          <div class="info-row"><span class="info-label">Expiry Date</span><span class="expiry-tag">Expires: 2026-08-15</span></div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Voucher Code</span>
+            <div class="code-container">
+              <span>ZEPT-PASS-1029-LKJ</span>
+              <button class="copy-btn" onclick="navigator.clipboard.writeText('ZEPT-PASS-1029-LKJ'); alert('Copied!')">
+                <svg viewBox="0 0 24 24" fill="none" width="11" height="11" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Security PIN</span>
+            <div class="pin-container" style="background:rgba(255,255,255,0.02); border-color:rgba(255,255,255,0.05); color:var(--text-dim);"><span class="no-pin">No PIN associated with this voucher</span><span class="expiry-tag" style="background:rgba(255,255,255,0.05); border-color:rgba(255,255,255,0.1); color:var(--text-dim);">N/A</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Blinkit -->
+      <div class="ticket-card">
+        <div class="ticket-header">
+          <div class="brand-icon-wrapper brand-blinkit">BL</div>
+          <div class="voucher-details">
+            <h3>Blinkit Grocery Voucher</h3>
+            <p>Order: #GYF-983021</p>
+            <div class="voucher-value">₹750</div>
+          </div>
+        </div>
+        <div class="ticket-body">
+          <div class="info-row"><span class="info-label">Issuer</span><span class="info-value">Blinkit Commerce</span></div>
+          <div class="info-row"><span class="info-label">Expiry Date</span><span class="expiry-tag">Expires: 2026-07-31</span></div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Voucher Code</span>
+            <div class="code-container">
+              <span>BLNK-GROC-5912-VXS</span>
+              <button class="copy-btn" onclick="navigator.clipboard.writeText('BLNK-GROC-5912-VXS'); alert('Copied!')">
+                <svg viewBox="0 0 24 24" fill="none" width="11" height="11" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Security PIN</span>
+            <div class="pin-container"><span>PIN: 1092</span><span class="expiry-tag" style="background:rgba(16, 185, 129, 0.08); border-color:rgba(16,185,129,0.15); color:#10B981;">Secure PIN</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Swiggy Money -->
+      <div class="ticket-card">
+        <div class="ticket-header">
+          <div class="brand-icon-wrapper brand-swiggy">SW</div>
+          <div class="voucher-details">
+            <h3>Swiggy Money Voucher</h3>
+            <p>Order: #GYF-381940</p>
+            <div class="voucher-value">₹500</div>
+          </div>
+        </div>
+        <div class="ticket-body">
+          <div class="info-row"><span class="info-label">Issuer</span><span class="info-value">Swiggy Bundle</span></div>
+          <div class="info-row"><span class="info-label">Expiry Date</span><span class="expiry-tag">Expires: 2026-10-15</span></div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Voucher Code</span>
+            <div class="code-container">
+              <span>SWIG-MNEY-4829-WQP</span>
+              <button class="copy-btn" onclick="navigator.clipboard.writeText('SWIG-MNEY-4829-WQP'); alert('Copied!')">
+                <svg viewBox="0 0 24 24" fill="none" width="11" height="11" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Security PIN</span>
+            <div class="pin-container"><span>PIN: 9102</span><span class="expiry-tag" style="background:rgba(16, 185, 129, 0.08); border-color:rgba(16,185,129,0.15); color:#10B981;">Secure PIN</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Zomato -->
+      <div class="ticket-card">
+        <div class="ticket-header">
+          <div class="brand-icon-wrapper brand-zomato">ZM</div>
+          <div class="voucher-details">
+            <h3>Zomato Pro Voucher</h3>
+            <p>Order: #GYF-294029</p>
+            <div class="voucher-value">₹250</div>
+          </div>
+        </div>
+        <div class="ticket-body">
+          <div class="info-row"><span class="info-label">Issuer</span><span class="info-value">Zomato Food Tech</span></div>
+          <div class="info-row"><span class="info-label">Expiry Date</span><span class="expiry-tag">Expires: 2026-06-30</span></div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Voucher Code</span>
+            <div class="code-container">
+              <span>ZOMT-FOOD-9281-AMZ</span>
+              <button class="copy-btn" onclick="navigator.clipboard.writeText('ZOMT-FOOD-9281-AMZ'); alert('Copied!')">
+                <svg viewBox="0 0 24 24" fill="none" width="11" height="11" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Security PIN</span>
+            <div class="pin-container" style="background:rgba(255,255,255,0.02); border-color:rgba(255,255,255,0.05); color:var(--text-dim);"><span class="no-pin">No PIN associated with this voucher</span><span class="expiry-tag" style="background:rgba(255,255,255,0.05); border-color:rgba(255,255,255,0.1); color:var(--text-dim);">N/A</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. Myntra -->
+      <div class="ticket-card">
+        <div class="ticket-header">
+          <div class="brand-icon-wrapper brand-myntra">MY</div>
+          <div class="voucher-details">
+            <h3>Myntra Fashion Voucher</h3>
+            <p>Order: #GYF-893041</p>
+            <div class="voucher-value">₹1,500</div>
+          </div>
+        </div>
+        <div class="ticket-body">
+          <div class="info-row"><span class="info-label">Issuer</span><span class="info-value">Myntra Designs</span></div>
+          <div class="info-row"><span class="info-label">Expiry Date</span><span class="expiry-tag">Expires: 2026-12-15</span></div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Voucher Code</span>
+            <div class="code-container">
+              <span>MYNT-FASH-8293-NQP</span>
+              <button class="copy-btn" onclick="navigator.clipboard.writeText('MYNT-FASH-8293-NQP'); alert('Copied!')">
+                <svg viewBox="0 0 24 24" fill="none" width="11" height="11" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Security PIN</span>
+            <div class="pin-container"><span>PIN: 7302</span><span class="expiry-tag" style="background:rgba(16, 185, 129, 0.08); border-color:rgba(16,185,129,0.15); color:#10B981;">Secure PIN</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9. Nykaa -->
+      <div class="ticket-card">
+        <div class="ticket-header">
+          <div class="brand-icon-wrapper brand-nykaa">NY</div>
+          <div class="voucher-details">
+            <h3>Nykaa Beauty Gift Card</h3>
+            <p>Order: #GYF-384029</p>
+            <div class="voucher-value">₹1,000</div>
+          </div>
+        </div>
+        <div class="ticket-body">
+          <div class="info-row"><span class="info-label">Issuer</span><span class="info-value">Nykaa E-Retail</span></div>
+          <div class="info-row"><span class="info-label">Expiry Date</span><span class="expiry-tag">Expires: 2026-11-20</span></div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Voucher Code</span>
+            <div class="code-container">
+              <span>NYKA-BTY-4920-KLS</span>
+              <button class="copy-btn" onclick="navigator.clipboard.writeText('NYKA-BTY-4920-KLS'); alert('Copied!')">
+                <svg viewBox="0 0 24 24" fill="none" width="11" height="11" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Security PIN</span>
+            <div class="pin-container"><span>PIN: 5930</span><span class="expiry-tag" style="background:rgba(16, 185, 129, 0.08); border-color:rgba(16,185,129,0.15); color:#10B981;">Secure PIN</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10. Ajio -->
+      <div class="ticket-card">
+        <div class="ticket-header">
+          <div class="brand-icon-wrapper brand-ajio">AJ</div>
+          <div class="voucher-details">
+            <h3>Ajio Trends Gift Voucher</h3>
+            <p>Order: #GYF-294820</p>
+            <div class="voucher-value">₹2,000</div>
+          </div>
+        </div>
+        <div class="ticket-body">
+          <div class="info-row"><span class="info-label">Issuer</span><span class="info-value">Reliance Retail Ajio</span></div>
+          <div class="info-row"><span class="info-label">Expiry Date</span><span class="expiry-tag">Expires: 2026-10-30</span></div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Voucher Code</span>
+            <div class="code-container">
+              <span>AJIO-TRND-8392-MKL</span>
+              <button class="copy-btn" onclick="navigator.clipboard.writeText('AJIO-TRND-8392-MKL'); alert('Copied!')">
+                <svg viewBox="0 0 24 24" fill="none" width="11" height="11" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Security PIN</span>
+            <div class="pin-container"><span>PIN: 4892</span><span class="expiry-tag" style="background:rgba(16, 185, 129, 0.08); border-color:rgba(16,185,129,0.15); color:#10B981;">Secure PIN</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11. BigBasket -->
+      <div class="ticket-card">
+        <div class="ticket-header">
+          <div class="brand-icon-wrapper brand-bigbasket">BB</div>
+          <div class="voucher-details">
+            <h3>BigBasket Organic Voucher</h3>
+            <p>Order: #GYF-903829</p>
+            <div class="voucher-value">₹500</div>
+          </div>
+        </div>
+        <div class="ticket-body">
+          <div class="info-row"><span class="info-label">Issuer</span><span class="info-value">Supermarket Grocery</span></div>
+          <div class="info-row"><span class="info-label">Expiry Date</span><span class="expiry-tag">Expires: 2026-09-15</span></div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Voucher Code</span>
+            <div class="code-container">
+              <span>BGBS-ORGC-3829-WQV</span>
+              <button class="copy-btn" onclick="navigator.clipboard.writeText('BGBS-ORGC-3829-WQV'); alert('Copied!')">
+                <svg viewBox="0 0 24 24" fill="none" width="11" height="11" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Security PIN</span>
+            <div class="pin-container" style="background:rgba(255,255,255,0.02); border-color:rgba(255,255,255,0.05); color:var(--text-dim);"><span class="no-pin">No PIN associated with this voucher</span><span class="expiry-tag" style="background:rgba(255,255,255,0.05); border-color:rgba(255,255,255,0.1); color:var(--text-dim);">N/A</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12. BookMyShow -->
+      <div class="ticket-card">
+        <div class="ticket-header">
+          <div class="brand-icon-wrapper brand-bookmyshow">BS</div>
+          <div class="voucher-details">
+            <h3>BookMyShow Cine Card</h3>
+            <p>Order: #GYF-493028</p>
+            <div class="voucher-value">₹500</div>
+          </div>
+        </div>
+        <div class="ticket-body">
+          <div class="info-row"><span class="info-label">Issuer</span><span class="info-value">Bigtree Entertainment</span></div>
+          <div class="info-row"><span class="info-label">Expiry Date</span><span class="expiry-tag">Expires: 2026-08-31</span></div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Voucher Code</span>
+            <div class="code-container">
+              <span>BMSH-CINE-3928-DKL</span>
+              <button class="copy-btn" onclick="navigator.clipboard.writeText('BMSH-CINE-3928-DKL'); alert('Copied!')">
+                <svg viewBox="0 0 24 24" fill="none" width="11" height="11" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Security PIN</span>
+            <div class="pin-container"><span>PIN: 8493</span><span class="expiry-tag" style="background:rgba(16, 185, 129, 0.08); border-color:rgba(16,185,129,0.15); color:#10B981;">Secure PIN</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 13. MakeMyTrip -->
+      <div class="ticket-card">
+        <div class="ticket-header">
+          <div class="brand-icon-wrapper brand-makemytrip">MMT</div>
+          <div class="voucher-details">
+            <h3>MakeMyTrip Holiday Card</h3>
+            <p>Order: #GYF-294829</p>
+            <div class="voucher-value">₹5,000</div>
+          </div>
+        </div>
+        <div class="ticket-body">
+          <div class="info-row"><span class="info-label">Issuer</span><span class="info-value">MakeMyTrip Limited</span></div>
+          <div class="info-row"><span class="info-label">Expiry Date</span><span class="expiry-tag">Expires: 2026-12-31</span></div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Voucher Code</span>
+            <div class="code-container">
+              <span>MMTR-TRIP-9302-KZM</span>
+              <button class="copy-btn" onclick="navigator.clipboard.writeText('MMTR-TRIP-9302-KZM'); alert('Copied!')">
+                <svg viewBox="0 0 24 24" fill="none" width="11" height="11" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Security PIN</span>
+            <div class="pin-container"><span>PIN: 6810</span><span class="expiry-tag" style="background:rgba(16, 185, 129, 0.08); border-color:rgba(16,185,129,0.15); color:#10B981;">Secure PIN</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 14. Uber -->
+      <div class="ticket-card">
+        <div class="ticket-header">
+          <div class="brand-icon-wrapper brand-uber">UB</div>
+          <div class="voucher-details">
+            <h3>Uber Premier Gift Card</h3>
+            <p>Order: #GYF-902830</p>
+            <div class="voucher-value">₹500</div>
+          </div>
+        </div>
+        <div class="ticket-body">
+          <div class="info-row"><span class="info-label">Issuer</span><span class="info-value">Uber India Systems</span></div>
+          <div class="info-row"><span class="info-label">Expiry Date</span><span class="expiry-tag">Expires: 2026-08-30</span></div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Voucher Code</span>
+            <div class="code-container">
+              <span>UBER-RIDE-2938-XPL</span>
+              <button class="copy-btn" onclick="navigator.clipboard.writeText('UBER-RIDE-2938-XPL'); alert('Copied!')">
+                <svg viewBox="0 0 24 24" fill="none" width="11" height="11" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Security PIN</span>
+            <div class="pin-container" style="background:rgba(255,255,255,0.02); border-color:rgba(255,255,255,0.05); color:var(--text-dim);"><span class="no-pin">No PIN associated with this voucher</span><span class="expiry-tag" style="background:rgba(255,255,255,0.05); border-color:rgba(255,255,255,0.1); color:var(--text-dim);">N/A</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 15. Ola -->
+      <div class="ticket-card">
+        <div class="ticket-header">
+          <div class="brand-icon-wrapper brand-ola">OL</div>
+          <div class="voucher-details">
+            <h3>Ola Cabs Gift Voucher</h3>
+            <p>Order: #GYF-382049</p>
+            <div class="voucher-value">₹250</div>
+          </div>
+        </div>
+        <div class="ticket-body">
+          <div class="info-row"><span class="info-label">Issuer</span><span class="info-value">ANI Technologies</span></div>
+          <div class="info-row"><span class="info-label">Expiry Date</span><span class="expiry-tag">Expires: 2026-07-15</span></div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Voucher Code</span>
+            <div class="code-container">
+              <span>OLAC-RIDE-9023-AMK</span>
+              <button class="copy-btn" onclick="navigator.clipboard.writeText('OLAC-RIDE-9023-AMK'); alert('Copied!')">
+                <svg viewBox="0 0 24 24" fill="none" width="11" height="11" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Security PIN</span>
+            <div class="pin-container"><span>PIN: 3920</span><span class="expiry-tag" style="background:rgba(16, 185, 129, 0.08); border-color:rgba(16,185,129,0.15); color:#10B981;">Secure PIN</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 16. Domino's -->
+      <div class="ticket-card">
+        <div class="ticket-header">
+          <div class="brand-icon-wrapper brand-dominos">DM</div>
+          <div class="voucher-details">
+            <h3>Domino's Pizza Voucher</h3>
+            <p>Order: #GYF-903481</p>
+            <div class="voucher-value">₹500</div>
+          </div>
+        </div>
+        <div class="ticket-body">
+          <div class="info-row"><span class="info-label">Issuer</span><span class="info-value">Jubilant FoodWorks</span></div>
+          <div class="info-row"><span class="info-label">Expiry Date</span><span class="expiry-tag">Expires: 2026-09-30</span></div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Voucher Code</span>
+            <div class="code-container">
+              <span>DOMN-PIZA-8392-LKM</span>
+              <button class="copy-btn" onclick="navigator.clipboard.writeText('DOMN-PIZA-8392-LKM'); alert('Copied!')">
+                <svg viewBox="0 0 24 24" fill="none" width="11" height="11" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Security PIN</span>
+            <div class="pin-container"><span>PIN: 5928</span><span class="expiry-tag" style="background:rgba(16, 185, 129, 0.08); border-color:rgba(16,185,129,0.15); color:#10B981;">Secure PIN</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 17. Starbucks -->
+      <div class="ticket-card">
+        <div class="ticket-header">
+          <div class="brand-icon-wrapper brand-starbucks">SB</div>
+          <div class="voucher-details">
+            <h3>Starbucks Beverage Voucher</h3>
+            <p>Order: #GYF-293849</p>
+            <div class="voucher-value">₹500</div>
+          </div>
+        </div>
+        <div class="ticket-body">
+          <div class="info-row"><span class="info-label">Issuer</span><span class="info-value">Tata Starbucks India</span></div>
+          <div class="info-row"><span class="info-label">Expiry Date</span><span class="expiry-tag">Expires: 2026-08-31</span></div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Voucher Code</span>
+            <div class="code-container">
+              <span>SBUX-COFE-9281-WQX</span>
+              <button class="copy-btn" onclick="navigator.clipboard.writeText('SBUX-COFE-9281-WQX'); alert('Copied!')">
+                <svg viewBox="0 0 24 24" fill="none" width="11" height="11" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Security PIN</span>
+            <div class="pin-container" style="background:rgba(255,255,255,0.02); border-color:rgba(255,255,255,0.05); color:var(--text-dim);"><span class="no-pin">No PIN associated with this voucher</span><span class="expiry-tag" style="background:rgba(255,255,255,0.05); border-color:rgba(255,255,255,0.1); color:var(--text-dim);">N/A</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 18. Croma -->
+      <div class="ticket-card">
+        <div class="ticket-header">
+          <div class="brand-icon-wrapper brand-croma">CR</div>
+          <div class="voucher-details">
+            <h3>Croma Retail Gift Card</h3>
+            <p>Order: #GYF-983024</p>
+            <div class="voucher-value">₹5,000</div>
+          </div>
+        </div>
+        <div class="ticket-body">
+          <div class="info-row"><span class="info-label">Issuer</span><span class="info-value">Infiniti Retail Croma</span></div>
+          <div class="info-row"><span class="info-label">Expiry Date</span><span class="expiry-tag">Expires: 2026-12-15</span></div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Voucher Code</span>
+            <div class="code-container">
+              <span>CROM-ELEC-4920-LKW</span>
+              <button class="copy-btn" onclick="navigator.clipboard.writeText('CROM-ELEC-4920-LKW'); alert('Copied!')">
+                <svg viewBox="0 0 24 24" fill="none" width="11" height="11" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Security PIN</span>
+            <div class="pin-container"><span>PIN: 8490</span><span class="expiry-tag" style="background:rgba(16, 185, 129, 0.08); border-color:rgba(16,185,129,0.15); color:#10B981;">Secure PIN</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 19. Reliance Digital -->
+      <div class="ticket-card">
+        <div class="ticket-header">
+          <div class="brand-icon-wrapper brand-reliance">RD</div>
+          <div class="voucher-details">
+            <h3>Reliance Digital Gift Card</h3>
+            <p>Order: #GYF-382041</p>
+            <div class="voucher-value">₹2,000</div>
+          </div>
+        </div>
+        <div class="ticket-body">
+          <div class="info-row"><span class="info-label">Issuer</span><span class="info-value">Reliance Retail Digital</span></div>
+          <div class="info-row"><span class="info-label">Expiry Date</span><span class="expiry-tag">Expires: 2026-11-30</span></div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Voucher Code</span>
+            <div class="code-container">
+              <span>RLDG-ELEC-3920-QZX</span>
+              <button class="copy-btn" onclick="navigator.clipboard.writeText('RLDG-ELEC-3920-QZX'); alert('Copied!')">
+                <svg viewBox="0 0 24 24" fill="none" width="11" height="11" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Security PIN</span>
+            <div class="pin-container"><span>PIN: 4729</span><span class="expiry-tag" style="background:rgba(16, 185, 129, 0.08); border-color:rgba(16,185,129,0.15); color:#10B981;">Secure PIN</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 20. Decathlon -->
+      <div class="ticket-card">
+        <div class="ticket-header">
+          <div class="brand-icon-wrapper brand-decathlon">DC</div>
+          <div class="voucher-details">
+            <h3>Decathlon Sports Voucher</h3>
+            <p>Order: #GYF-902842</p>
+            <div class="voucher-value">₹1,000</div>
+          </div>
+        </div>
+        <div class="ticket-body">
+          <div class="info-row"><span class="info-label">Issuer</span><span class="info-value">Decathlon Sports India</span></div>
+          <div class="info-row"><span class="info-label">Expiry Date</span><span class="expiry-tag">Expires: 2026-10-15</span></div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Voucher Code</span>
+            <div class="code-container">
+              <span>DCAT-SPRT-2830-PLK</span>
+              <button class="copy-btn" onclick="navigator.clipboard.writeText('DCAT-SPRT-2830-PLK'); alert('Copied!')">
+                <svg viewBox="0 0 24 24" fill="none" width="11" height="11" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Security PIN</span>
+            <div class="pin-container" style="background:rgba(255,255,255,0.02); border-color:rgba(255,255,255,0.05); color:var(--text-dim);"><span class="no-pin">No PIN associated with this voucher</span><span class="expiry-tag" style="background:rgba(255,255,255,0.05); border-color:rgba(255,255,255,0.1); color:var(--text-dim);">N/A</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 21. Tata CLiQ -->
+      <div class="ticket-card">
+        <div class="ticket-header">
+          <div class="brand-icon-wrapper brand-tatacliq">TC</div>
+          <div class="voucher-details">
+            <h3>Tata CLiQ Luxury Gift Card</h3>
+            <p>Order: #GYF-382942</p>
+            <div class="voucher-value">₹3,000</div>
+          </div>
+        </div>
+        <div class="ticket-body">
+          <div class="info-row"><span class="info-label">Issuer</span><span class="info-value">Tata Unistore Luxury</span></div>
+          <div class="info-row"><span class="info-label">Expiry Date</span><span class="expiry-tag">Expires: 2026-12-20</span></div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Voucher Code</span>
+            <div class="code-container">
+              <span>TATA-CLIQ-8293-VXZ</span>
+              <button class="copy-btn" onclick="navigator.clipboard.writeText('TATA-CLIQ-8293-VXZ'); alert('Copied!')">
+                <svg viewBox="0 0 24 24" fill="none" width="11" height="11" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <span class="info-label" style="font-size:9.5px; text-transform:uppercase; font-weight:700;">Security PIN</span>
+            <div class="pin-container"><span>PIN: 9028</span><span class="expiry-tag" style="background:rgba(16, 185, 129, 0.08); border-color:rgba(16,185,129,0.15); color:#10B981;">Secure PIN</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

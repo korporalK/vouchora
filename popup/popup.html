@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vouchora Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="6" width="18" height="12" rx="3" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M9 10H10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M14 10H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M9 14H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M12 2V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h1>Vouchora <span style="font-size: 8px; font-weight: 800; background: rgba(139, 92, 246, 0.15); border: 1px solid rgba(139, 92, 246, 0.3); color: #C4B5FD; padding: 2px 6px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; vertical-align: middle; margin-left: 5px;">Beta</span></h1>
+      </div>
+      <div class="active-status">
+        <span class="pulse-dot" id="status-pulse"></span>
+        <span id="current-platform-tag">Offline</span>
+      </div>
+    </header>
+
+    <!-- Action Buttons Row (Open Sidebar + AI Scrape Page) -->
+    <div class="action-buttons-row">
+      <button id="btn-toggle-sidebar" class="btn btn-primary" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);">
+        💼 Open Sidebar
+      </button>
+      <div class="scrape-tooltip-container">
+        <button id="btn-quick-scrape" class="btn btn-outline" style="border-color: rgba(138, 92, 246, 0.4); color: #FFF; background: rgba(139, 92, 246, 0.05);">
+          🧠 AI Scrape Page
+        </button>
+        <span class="tooltip-text">Extract all coupons, PINs & validity from this page using Gemini AI.</span>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="active-tab">
+        <span>Active</span>
+      </button>
+      <button class="tab-btn" data-tab="history-tab">
+        <span>History</span>
+      </button>
+      <button class="tab-btn" data-tab="add-tab">
+        <span>Add Manual</span>
+      </button>
+      <button class="tab-btn" data-tab="settings-tab">
+        <span>Settings</span>
+      </button>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- AI Review Panel (Overlay when review is active) -->
+      <div id="ai-review-panel" class="ai-review-container hidden">
+        <div class="review-header">
+          <h3>Verify AI Extracted Coupons</h3>
+          <span class="badge-ai">Gemini AI</span>
+        </div>
+        <p class="review-description">Confirm or edit the extracted details before syncing to Google Sheets.</p>
+        <div id="ai-review-list" class="review-list">
+          <!-- Populated dynamically -->
+        </div>
+        <div class="review-footer-actions">
+          <button id="btn-cancel-review" class="btn btn-outline">Cancel</button>
+          <button id="btn-save-review" class="btn btn-primary">Sync to Google Sheets</button>
+        </div>
+      </div>
+
+      <!-- Tab 1: Active Coupons -->
+      <section id="active-tab" class="tab-panel active">
+        <div class="search-filter-row">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M11 19C15.4183 19 19 15.4183 19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19Z" stroke="currentColor" stroke-width="2"/>
+              <path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input type="text" id="search-input" placeholder="Search code or platform...">
+          </div>
+          <button id="btn-refresh" class="btn-icon-only-refresh" title="Sync with Google Sheet">
+            <svg viewBox="0 0 24 24" fill="none" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+            </svg>
+          </button>
+        </div>
+
+        <div id="active-coupons-list" class="coupons-list">
+          <div class="empty-state">
+            <div class="empty-icon">🎟️</div>
+            <p>No active coupons.</p>
+            <span>Please complete Google Sheets and Gemini Key configurations in Settings.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: History (Redeemed/Expired) -->
+      <section id="history-tab" class="tab-panel">
+        <div class="history-header">
+          <h2>Redeemed & Expired</h2>
+          <button id="btn-clear-history" class="btn btn-text btn-danger">Clear All</button>
+        </div>
+        <div id="history-coupons-list" class="coupons-list">
+          <div class="empty-state">
+            <div class="empty-icon">📁</div>
+            <p>History is empty.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Add Manual Coupon -->
+      <section id="add-tab" class="tab-panel">
+        <form id="add-coupon-form" class="coupon-form">
+          <div class="form-group">
+            <label for="form-code">Coupon Code *</label>
+            <input type="text" id="form-code" placeholder="Voucher Code" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="form-pin">Voucher PIN (If any)</label>
+              <input type="text" id="form-pin" placeholder="PIN Code">
+            </div>
+            <div class="form-group">
+              <label for="form-value">Value / Amount</label>
+              <input type="text" id="form-value" placeholder="e.g. ₹500, $10">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="form-platform">Platform *</label>
+              <input type="text" id="form-platform" placeholder="e.g. zepto" required>
+            </div>
+            <div class="form-group">
+              <label for="form-expiry">Expiry Date</label>
+              <input type="date" id="form-expiry">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Save to Google Sheet</button>
+        </form>
+      </section>
+
+      <!-- Tab 4: Settings -->
+      <section id="settings-tab" class="tab-panel">
+        <form id="settings-form" class="coupon-form">
+          <h3 style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--primary); margin-bottom:4px;">Configuration Panel</h3>
+          
+          <div class="form-group">
+            <label for="set-gemini-key">Gemini API Key</label>
+            <input type="password" id="set-gemini-key" placeholder="AI-XXXXXXXXXX">
+            <span style="font-size: 9px; color: var(--text-muted)">Needed for smart scraping extraction.</span>
+            <a href="https://aistudio.google.com/app/apikey" target="_blank" class="btn-get-key" style="font-size: 10px; font-weight: 600; color: #C4B5FD; text-decoration: none; margin-top: 4px; display: inline-flex; align-items: center; gap: 4px;">
+              🔑 Click to generate key at Google AI Studio
+            </a>
+          </div>
+
+          <div class="form-group">
+            <label for="set-sheet-url">Google Sheets Web App URL</label>
+            <input type="text" id="set-sheet-url" placeholder="https://script.google.com/macros/s/.../exec">
+            <span style="font-size: 9px; color: var(--text-muted)">Web App endpoint provided by Google Apps Script deployment.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="set-sync-token">Sheet Sync Token</label>
+            <input type="password" id="set-sync-token" placeholder="Authorization password">
+            <span style="font-size: 9px; color: var(--text-muted)">Secret passphrase defined inside Google Apps Script SYNC_TOKEN.</span>
+          </div>
+
+          <div class="form-group-toggle" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; background:rgba(255,255,255,0.02); padding:8px 10px; border-radius:6px; border:1px solid var(--border-glass);">
+            <div style="display:flex; flex-direction:column; gap:2px;">
+              <label for="set-theme-toggle" style="margin-bottom:0; cursor:pointer; font-weight:600;">Dark Theme Mode</label>
+              <span style="font-size: 9px; color: var(--text-muted)">Toggle between sleek dark and premium light aesthetics.</span>
+            </div>
+            <label class="switch-toggle">
+              <input type="checkbox" id="set-theme-toggle" checked>
+              <span class="slider-toggle"></span>
+            </label>
+          </div>
+
+          <div class="form-group-toggle" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; background:rgba(255,255,255,0.02); padding:8px 10px; border-radius:6px; border:1px solid var(--border-glass);">
+            <div style="display:flex; flex-direction:column; gap:2px;">
+              <label for="set-show-bubble" style="margin-bottom:0; cursor:pointer; font-weight:600;">Show Sidebar Bubble</label>
+              <span style="font-size: 9px; color: var(--text-muted)">Displays the floating trigger on checkout pages.</span>
+            </div>
+            <label class="switch-toggle">
+              <input type="checkbox" id="set-show-bubble" checked>
+              <span class="slider-toggle"></span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Save Configuration</button>
+        </form>
+        
+        <div style="background:rgba(139, 92, 246, 0.05); border:1px solid var(--border-glass); border-radius:8px; padding:12px; margin-top:12px; font-size:11px;">
+          <p style="font-weight:700; color:var(--text-primary); margin-bottom:4px;">How to link your sheet:</p>
+          <ol style="margin-left:14px; color:var(--text-secondary); display:flex; flex-direction:column; gap:4px;">
+            <li>Go to Google Sheets, click Extensions > Apps Script.</li>
+            <li>Paste the <code>GoogleAppsScript.js</code> code in your project.</li>
+            <li>Click Deploy > New Deployment > Web App.</li>
+            <li>Configure: "Execute as: Me", "Who has access: Anyone".</li>
+            <li>Copy deployment URL and paste above.</li>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+      <span id="toast-message">Success!</span>
+    </div>
+  </div>
+  
+  <script src="../utils.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

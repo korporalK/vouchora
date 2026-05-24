@@ -1,0 +1,10 @@
+# Local extension cache & sandboxes
+.gemini/
+scratch/
+test_out.html
+test_suite.html
+
+# OS temp files
+.DS_Store
+Thumbs.db
+Desktop.ini

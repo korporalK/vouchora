@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vouchora - Setup & Complete User Guide</title>
+  
+  <!-- Modern Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #07060B;
+      --card-bg: rgba(18, 17, 28, 0.7);
+      --border: rgba(139, 92, 246, 0.15);
+      --border-glow: rgba(139, 92, 246, 0.35);
+      --text: #E5E7EB;
+      --text-dim: #9CA3AF;
+      --primary: #8B5CF6;
+      --primary-glow: rgba(139, 92, 246, 0.25);
+      --accent: #10B981;
+      --accent-glow: rgba(16, 185, 129, 0.2);
+      --code-bg: #0F172A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.7;
+      background-image: 
+        radial-gradient(circle at 10% 10%, rgba(139, 92, 246, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 90% 90%, rgba(16, 185, 129, 0.05) 0%, transparent 40%);
+      background-attachment: fixed;
+      padding: 0 0 80px 0;
+    }
+
+    .hero-section {
+      background: linear-gradient(180deg, rgba(139, 92, 246, 0.1) 0%, transparent 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .hero-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+      box-shadow: 0 8px 30px rgba(139, 92, 246, 0.3);
+      margin-bottom: 20px;
+    }
+
+    .logo-badge svg {
+      width: 32px;
+      height: 32px;
+      color: white;
+    }
+
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.8em;
+      font-weight: 800;
+      letter-spacing: -1px;
+      background: linear-gradient(90deg, #FFF 20%, #C4B5FD 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      color: var(--text-dim);
+      font-size: 1.1em;
+      max-width: 600px;
+      margin: 0 auto 15px auto;
+    }
+
+    .version-pill {
+      display: inline-block;
+      background: rgba(139, 92, 246, 0.15);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      color: #C4B5FD;
+      font-size: 0.8em;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Table of Contents Layout Split */
+    .guide-layout {
+      display: flex;
+      max-width: 1200px;
+      margin: 40px auto 0 auto;
+      padding: 0 20px;
+      gap: 40px;
+      position: relative;
+    }
+
+    @media (max-width: 980px) {
+      .guide-layout {
+        flex-direction: column;
+        gap: 20px;
+      }
+      .toc-sidebar {
+        position: static !important;
+        width: 100% !important;
+        margin-bottom: 20px;
+      }
+    }
+
+    /* Sticky Sidebar Navigation */
+    .toc-sidebar {
+      width: 270px;
+      position: sticky;
+      top: 40px;
+      height: fit-content;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(10px);
+      flex-shrink: 0;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .toc-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--primary);
+      margin-bottom: 15px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding-bottom: 8px;
+    }
+
+    .toc-list {
+      list-style: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toc-list li {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .toc-list a {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dim);
+      border-bottom: none !important;
+      padding: 4px 0;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .toc-list a:hover {
+      color: #FFF;
+      transform: translateX(4px);
+    }
+
+    .toc-sublist {
+      list-style: none !important;
+      margin: 4px 0 4px 15px !important;
+      padding: 0 !important;
+      border-left: 1px solid rgba(255, 255, 255, 0.05);
+      padding-left: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toc-sublist a {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.4);
+      font-weight: 500;
+    }
+
+    .toc-sublist a:hover {
+      color: var(--accent);
+    }
+
+    .guide-content {
+      flex: 1;
+      min-width: 0; /* Prevents overflow issues */
+    }
+
+    h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.8em;
+      font-weight: 700;
+      color: #FFF;
+      margin-top: 50px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-left: 4px solid var(--primary);
+      padding-left: 12px;
+      scroll-margin-top: 40px; /* Offset for smooth scroll spacing */
+    }
+
+    h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.25em;
+      font-weight: 600;
+      color: #C4B5FD;
+      margin-top: 30px;
+      margin-bottom: 12px;
+      scroll-margin-top: 40px;
+    }
+
+    p {
+      color: var(--text);
+      margin-bottom: 1.5em;
+      font-size: 0.98em;
+    }
+
+    a {
+      color: #A7F3D0;
+      text-decoration: none;
+      border-bottom: 1px dashed var(--accent);
+      transition: all 0.2s;
+    }
+
+    a:hover {
+      color: #FFF;
+      border-bottom-style: solid;
+      border-bottom-color: #FFF;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 25px;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-glow);
+      box-shadow: 0 10px 30px rgba(139, 92, 246, 0.05);
+    }
+
+    /* Steps list styling */
+    ol, ul {
+      margin-left: 20px;
+      margin-bottom: 1.5em;
+    }
+
+    li {
+      margin-bottom: 8px;
+      padding-left: 4px;
+    }
+
+    li strong {
+      color: #FFF;
+    }
+
+    /* Tech Code snippets styling */
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.88em;
+      color: #FCA5A5;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    pre {
+      background: var(--code-bg);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 16px 20px;
+      border-radius: 12px;
+      overflow-x: auto;
+      margin-bottom: 1.5em;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+
+    pre code {
+      background: none;
+      color: #E2E8F0;
+      padding: 0;
+      border: none;
+      font-size: 0.85em;
+    }
+
+    /* Standardized alerts */
+    .alert {
+      border-left: 4px solid;
+      padding: 16px 20px;
+      border-radius: 0 12px 12px 0;
+      margin: 25px 0;
+    }
+
+    .alert.important {
+      background: rgba(239, 68, 68, 0.06);
+      border-color: #EF4444;
+      color: #FCA5A5;
+    }
+
+    .alert.tip {
+      background: rgba(16, 185, 129, 0.06);
+      border-color: #10B981;
+      color: #A7F3D0;
+    }
+
+    .alert.note {
+      background: rgba(139, 92, 246, 0.06);
+      border-color: #8B5CF6;
+      color: #C4B5FD;
+    }
+
+    .alert-title {
+      font-weight: 700;
+      font-size: 0.9em;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Setup Stepper Roadmap */
+    .stepper {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin: 30px 0;
+    }
+
+    .step-node {
+      display: flex;
+      gap: 16px;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary) 0%, #6366F1 100%);
+      color: white;
+      font-weight: 700;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(139, 92, 246, 0.3);
+    }
+
+    .step-body {
+      flex: 1;
+    }
+
+    .step-body h4 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1em;
+      font-weight: 700;
+      color: #FFF;
+      margin-bottom: 4px;
+    }
+
+    /* Custom Table styling */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 25px 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      font-size: 0.9em;
+    }
+
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    th {
+      background: rgba(139, 92, 246, 0.08);
+      font-weight: 700;
+      color: #FFF;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) td {
+      background: rgba(255, 255, 255, 0.01);
+    }
+
+    /* System Architecture Visual Styles */
+    .arch-wrapper {
+      background: rgba(10, 8, 18, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px;
+      margin: 35px 0;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.03);
+      backdrop-filter: blur(20px);
+    }
+
+    .arch-container {
+      display: flex;
+      justify-between: space-between;
+      align-items: stretch;
+      gap: 20px;
+      position: relative;
+    }
+
+    @media (max-width: 850px) {
+      .arch-container {
+        flex-direction: column;
+        gap: 35px;
+      }
+      .arch-connector {
+        display: none;
+      }
+    }
+
+    .arch-column {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      border-radius: 20px;
+      padding: 20px;
+      position: relative;
+    }
+
+    .column-header {
+      font-family: 'Outfit', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-dim);
+      text-align: center;
+      margin-bottom: 5px;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.02);
+    }
+
+    .arch-card {
+      background: rgba(18, 17, 28, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      position: relative;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+
+    .arch-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-glow);
+      box-shadow: 0 8px 25px rgba(139, 92, 246, 0.12);
+    }
+
+    .arch-card.host-page { border-top: 3px solid var(--accent); }
+    .arch-card.sidebar-card { border-top: 3px solid var(--primary); }
+    .arch-card.cache-card { border-top: 3px solid #6366F1; }
+    .arch-card.worker-card { border-top: 3px solid #EC4899; }
+    .arch-card.ai-card { border-top: 3px solid #3B82F6; }
+    .arch-card.sheets-card { border-top: 3px solid #F59E0B; }
+
+    .card-icon {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--text-dim);
+      transition: all 0.2s;
+    }
+
+    .arch-card:hover .card-icon {
+      background: var(--primary-glow);
+      color: #FFF;
+      border-color: var(--primary);
+    }
+
+    .card-content h4 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFF;
+      margin-bottom: 4px;
+    }
+
+    .card-content p {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.4;
+      margin-bottom: 0;
+    }
+
+    .arch-connector {
+      width: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .connector-svg {
+      width: 100%;
+      stroke: rgba(139, 92, 246, 0.25);
+      stroke-width: 2.5;
+      stroke-dasharray: 6 5;
+      fill: none;
+      animation: dash 12s linear infinite;
+    }
+
+    @keyframes dash {
+      to {
+        stroke-dashoffset: -100;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Header -->
+  <section class="hero-section">
+    <div class="hero-container">
+      <div class="logo-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+      </div>
+      <h1>Vouchora</h1>
+      <p class="hero-subtitle">Your premium serverless voucher wallet, AI-powered parsing engine, and Playwright-exact concurrent autofill dashboard.</p>
+      <span class="version-pill">Release 1 (Beta)</span>
+    </div>
+  </section>
+
+  <!-- Navigation & Main Container split -->
+  <div class="guide-layout">
+    
+    <!-- Table of Contents Sidebar -->
+    <aside class="toc-sidebar">
+      <div class="toc-title">Guide Navigation</div>
+      <ul class="toc-list">
+        <li><a href="#architecture">System Architecture</a></li>
+        <li>
+          <a href="#part1">Part 1: Cloud Backend Setup</a>
+          <ul class="toc-sublist">
+            <li><a href="#part1-step2">Extension Binding</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#part2">Part 2: Playwright Locator Engine</a>
+          <ul class="toc-sublist">
+            <li><a href="#part2-mapping">Form Element Mapping</a></li>
+          </ul>
+        </li>
+        <li><a href="#part3">Part 3: Gemini AI Scraping</a></li>
+        <li><a href="#part4">Part 4: Batch Auto-Redemption</a></li>
+        <li><a href="#part5">Part 5: Theme &amp; WCAG AA</a></li>
+        <li><a href="#part6">Part 6: FAQs &amp; Troubleshooting</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="guide-content">
+      
+      <p>Welcome to <strong>Vouchora</strong>! This setup and comprehensive operation guide describes how to deploy your cloud-based database backend, configure your local environment, record checkout automation macros, and autofill voucher coupons seamlessly.</p>
+      
+      <div class="alert note">
+        <div class="alert-title">🚀 Core Architecture at a Glance</div>
+        Vouchora works entirely as a serverless ecosystem. Your credentials, databases, and page selectors are stored within Google Sheets (REST API Apps Script) and secure Chrome local cache, bypasses Content Security Policy (CSP) headers in real time, and is completely free of any standard centralized third-party servers.
+      </div>
+
+      <!-- Architecture Visual Box -->
+      <h2 id="architecture">System Architecture & Data Flow</h2>
+      <p>Vouchora coordinates multiple background workers, storage managers, and shadow containers to deliver instantaneous load times, CSP bypasses, and real-time reactive updates:</p>
+      
+      <div class="arch-wrapper">
+        <div class="arch-container">
+          
+          <!-- Column 1: Client Page -->
+          <div class="arch-column">
+            <div class="column-header">E-Commerce Page</div>
+            <div class="arch-card host-page">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" width="18" height="18" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+              </div>
+              <div class="card-content">
+                <h4>Active Checkout DOM</h4>
+                <p>Form elements, claim code & security PIN inputs targeted on the page</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Connector 1 -->
+          <div class="arch-connector">
+            <svg class="connector-svg" viewBox="0 0 40 100" preserveAspectRatio="none">
+              <path d="M 0 50 L 40 50" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <!-- Column 2: Extension Sandbox -->
+          <div class="arch-column">
+            <div class="column-header">Extension Sandbox</div>
+            
+            <div class="arch-card sidebar-card">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" width="18" height="18" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              </div>
+              <div class="card-content">
+                <h4>Shadow DOM Sidebar</h4>
+                <p>Autofills mapped elements & captures sequential clicks</p>
+              </div>
+            </div>
+
+            <div class="arch-card cache-card">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" width="18" height="18" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+              <div class="card-content">
+                <h4>chrome.storage local</h4>
+                <p>Fast offline cache storing settings and locator mappings</p>
+              </div>
+            </div>
+
+            <div class="arch-card worker-card">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" width="18" height="18" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </div>
+              <div class="card-content">
+                <h4>Background Proxy</h4>
+                <p>Bypasses rigid CSP filters & routes database status requests</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Connector 2 -->
+          <div class="arch-connector">
+            <svg class="connector-svg" viewBox="0 0 40 100" preserveAspectRatio="none">
+              <path d="M 0 35 L 40 20 M 0 65 L 40 80" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <!-- Column 3: Cloud APIs -->
+          <div class="arch-column">
+            <div class="column-header">Secure Cloud</div>
+            
+            <div class="arch-card ai-card">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" width="18" height="18" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+              </div>
+              <div class="card-content">
+                <h4>Gemini 3.5 AI Parser</h4>
+                <p>Performs text scraping to extract codes, PINs & validity dates</p>
+              </div>
+            </div>
+
+          <div class="arch-card sheets-card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" width="18" height="18" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            </div>
+            <div class="card-content">
+              <h4>Google Sheets Database</h4>
+              <p>Secure cloud backend REST API utilizing Google Apps Script</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <hr style="border: none; border-bottom: 1px solid var(--border); margin: 40px 0;">
+
+    <!-- Part 1 -->
+    <h2 id="part1">Part 1: Deployment & Google Apps Script Setup</h2>
+    <p>To establish your secure serverless cloud database, you will deploy a private Google Sheets API proxy using Google Apps Script.</p>
+    
+    <div class="card">
+      <div class="stepper">
+        
+        <div class="step-node">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Create spreadsheet</h4>
+            <p>Open <a href="https://sheets.google.com/">Google Sheets</a> and create a new blank spreadsheet.</p>
+          </div>
+        </div>
+
+        <div class="step-node">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Launch Apps Script Editor</h4>
+            <p>Click <strong>Extensions</strong> &gt; <strong>Apps Script</strong> from the top menu bar.</p>
+          </div>
+        </div>
+
+        <div class="step-node">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Paste backend code</h4>
+            <p>Delete any template code in the editor, and copy-paste the entire contents of the <strong><a href="GoogleAppsScript.js">GoogleAppsScript.js</a></strong> file from the Vouchora codebase.</p>
+          </div>
+        </div>
+
+        <div class="step-node">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h4>Configure database key</h4>
+            <p>Locate line 16 and define your secret sync token passphrase. This secures your sheet database from unauthorized incoming queries:
+            <code>const SYNC_TOKEN = "YourPrivatePassphrase";</code></p>
+          </div>
+        </div>
+
+        <div class="step-node">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <h4>Deploy Web Application</h4>
+            <p>Click the <strong>Deploy</strong> button &gt; <strong>New Deployment</strong> in the upper right. Select <strong>Web app</strong> (gear icon). Configure:
+            <br>• <strong>Execute as:</strong> <code>Me (your-email@gmail.com)</code>
+            <br>• <strong>Who has access:</strong> <code>Anyone</code> <em>(Required to allow the background extension worker to make secure GET/POST requests).</em></p>
+          </div>
+        </div>
+
+        <div class="step-node">
+          <div class="step-num">6</div>
+          <div class="step-body">
+            <h4>Copy the REST API endpoint</h4>
+            <p>Click <strong>Deploy</strong>, authorize the permissions, and copy the long Web App URL (e.g. <code>https://script.google.com/macros/s/.../exec</code>).</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="alert important">
+      <div class="alert-title">⚠️ Self-Healing Table Structure</div>
+      Do NOT alter the sheet column headers manually. When the extension runs its first sync, the Apps Script backend automatically renames the active tab to <code>"Coupons"</code> and establishes a self-healing structure.
+    </div>
+
+    <h3 id="part1-step2">Step 2: Bind the Web Extension</h3>
+    <ol>
+      <li>Click the Vouchora icon in your browser toolbar to open the popup dashboard.</li>
+      <li>Navigate to the <strong>Settings</strong> tab (gear icon).</li>
+      <li>Input your cloud configurations:
+        <br>• <strong>Gemini API Key:</strong> Get your free key from <a href="https://aistudio.google.com/app/apikey">Google AI Studio</a>.
+        <br>• <strong>Google Sheets Web App URL:</strong> Paste the script URL from Step 6.
+        <br>• <strong>Sheet Sync Token:</strong> Enter the password you defined in `SYNC_TOKEN`.
+      </li>
+      <li>Click <strong>Save Configuration</strong>. The header status dot will pulse a glowing green <code>ONLINE</code> indicator!</li>
+    </ol>
+
+    <hr style="border: none; border-bottom: 1px solid var(--border); margin: 40px 0;">
+
+    <!-- Part 2 -->
+    <h2 id="part2">Part 2: Playwright-Style Selector Engine</h2>
+    <p>Vouchora features a custom **Playwright-Style Accessibility Selector Engine** inside its Shadow DOM container. It calculates, ranks, and resolves page input elements using Playwright's core heuristics.</p>
+    
+    <div class="card">
+      <h3 style="margin-top: 0; color:#FFF;">Selector Evaluation & Priority Sequence</h3>
+      <p>When you map form fields on a checkout page, Vouchora evaluates the target DOM element and automatically selects the highest-priority locator that guarantees uniqueness:</p>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Priority</th>
+            <th>Playwright Equivalent</th>
+            <th>Description & Match Criteria</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1</strong></td>
+            <td><code>getByTestId()</code></td>
+            <td>Matches attributes like <code>data-testid</code>, <code>data-test-id</code>, <code>data-qa</code>, <code>test-id</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td>
+            <td><code>getByRole()</code></td>
+            <td>Standard ARIA role mapping (e.g. <code>textbox</code>, <code>button</code>, <code>checkbox</code>, <code>img</code>) + Accessible Name computation (takes <code>aria-label</code> overrides).</td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td>
+            <td><code>getByLabel()</code></td>
+            <td>Linked text label association (via <code>for="id"</code> or ancestral wrapping).</td>
+          </tr>
+          <tr>
+            <td><strong>4</strong></td>
+            <td><code>getByPlaceholder()</code></td>
+            <td>Matches structural placeholder values.</td>
+          </tr>
+          <tr>
+            <td><strong>5</strong></td>
+            <td><code>getByText()</code></td>
+            <td>Matches inner text values on clickable tag elements or text nodes.</td>
+          </tr>
+          <tr>
+            <td><strong>6</strong></td>
+            <td><code>getByAltText()</code></td>
+            <td>Alternate text descriptors on images.</td>
+          </tr>
+          <tr>
+            <td><strong>7</strong></td>
+            <td><code>getByTitle()</code></td>
+            <td>Title attributes on non-semantic tags (like raw content wrappers).</td>
+          </tr>
+          <tr>
+            <td><strong>8</strong></td>
+            <td><code>#id</code></td>
+            <td>Resilient static IDs. The engine filters out dynamic IDs (e.g. <code>ember-12</code>, <code>ng-7</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>9</strong></td>
+            <td><code>css</code></td>
+            <td>A fully unique structural CSS path selector utilising parent-tree `:nth-of-type(n)` index offsets.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alert tip">
+      <div class="alert-title">🔒 Strict Uniqueness Guarantee</div>
+      During recording, the generator test-runs candidate locators. If a semantic selector yields multiple matches (e.g., duplicate "Apply" buttons with identical text), Vouchora **rejects the non-unique selector** and falls back down the list until it finds a unique structural path. This prevents incorrect field fills!
+    </div>
+
+    <h3 id="part2-mapping">How to Map Web Fields:</h3>
+    <ol>
+      <li>Open the collapsible <strong>Field Locators</strong> panel inside the Shadow DOM sidebar wallet.</li>
+      <li>Click <strong>Record Checkout Flow</strong>. The drawer automatically collapses, and a floating **Top Status HUD Overlay** slides down to guide your actions.</li>
+      <li>Click sequentially on:
+        <br>• The <strong>Voucher Code Input Box</strong> (Highlighted in purple dashed outline).
+        <br>• The <strong>Security PIN Input Box</strong> (Highlighted in green dashed outline, or press <strong>Skip</strong> in HUD if none).
+        <br>• The <strong>Apply / Redeem Button</strong> (Highlighted in purple).
+      </li>
+      <li>Vouchora automatically generates and validates a Playwright semantic locator blueprint for each, mapping them to standard selectors like <code>getByRole("textbox", { name: "Voucher PIN" })</code>!</li>
+    </ol>
+
+    <hr style="border: none; border-bottom: 1px solid var(--border); margin: 40px 0;">
+
+    <!-- Part 3 -->
+    <h2 id="part3">Part 3: Gemini AI Page Scraping & Synchronization</h2>
+    <p>No more slow manual data entries! Vouchora uses AI-powered parsing to extract, normalize, and sync multiple vouchers from purchase receipts or dashboards in a single click.</p>
+    
+    <div class="card">
+      <h3 style="margin-top:0; color:#FFF;">Method A: Extracting Vouchers via Gemini AI</h3>
+      <ol>
+        <li>Navigate to your voucher purchase or delivery page (e.g., Gyftr, Woohoo, or the simulated offline sandbox <strong><a href="voucher_hub.html">voucher_hub.html</a></strong>).</li>
+        <li>Open the Vouchora popup dashboard and click <strong>🧠 AI Scrape Page</strong>.</li>
+        <li><strong>Under the Hood:</strong> The extension securely sends the raw, parsed page text to <strong>Gemini 3.5 Flash</strong> to analyze and extract the structure.</li>
+        <li>An **AI Review Card Overlay** slides open. You can:
+          <br>• Review extracted codes, PINs, values, merchant sources, and expiration dates.
+          <br>• Directly edit, correct, or select alternate merchants.
+          <br>• Exclude certain cards by toggling the green/red status button.
+        </li>
+        <li>Click <strong>Sync to Google Sheets</strong>. The parsed list is instantly uploaded to your serverless sheet database and synchronized locally!</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0; color:#FFF;">Method B: Adding Manual Records</h3>
+      <p>If you have single offline codes, open the Vouchora popup dashboard, navigate to the <strong>Add Manual</strong> tab, input the details, and click <strong>Save to Google Sheet</strong>.</p>
+    </div>
+
+    <hr style="border: none; border-bottom: 1px solid var(--border); margin: 40px 0;">
+
+    <!-- Part 4 -->
+    <h2 id="part4">Part 4: Automated Sequential Batch Redemption</h2>
+    <p>Vouchora features a state-of-the-art **Batch Redemption Engine** capable of concurrently processing and auto-filling vouchers in rapid succession, bypassing DOM isolation boundaries.</p>
+    
+    <div class="card">
+      <h3 style="margin-top: 0; color:#FFF;">Under-the-Hood Capabilities</h3>
+      <ul>
+        <li><strong>Deep Shadow DOM Piercing:</strong> Vouchora recursively traverses open <code>shadowRoot</code> layers to resolve mapped form inputs seamlessly.</li>
+        <li><strong>Iframe Gateway Compatibility:</strong> Vouchora mounts independent scripting inside same-origin checkouts loaded from nested iframes, allowing them to participate in the automated auto-fill queue.</li>
+        <li><strong>Automatic Session Recovery:</strong> If a coupon submission triggers a full page reload, Vouchora automatically catches the session recovery token from local storage upon reload, restoring your batch sequence exactly where you left off!</li>
+      </ul>
+    </div>
+
+    <h3>How to Execute a Batch Sequence:</h3>
+    <ol>
+      <li>Map the page input fields using **Field Locators** (Part 2).</li>
+      <li>Check the boxes next to the coupons in your wallet drawer that you want to redeem.</li>
+      <li>Click <strong>Redeem Selected</strong> at the bottom of the wallet.</li>
+      <li>Vouchora will autofill the first coupon. A **HUD overlay** shows a countdown timer.</li>
+      <li>Submit the coupon. The wallet asks you: <em>"Did this redeem successfully?"</em>:
+        <br>• Clicking <strong>Yes, Redeemed</strong> updates the status to <code>'redeemed'</code> in Google Sheets and proceeds to the next coupon.
+        <br>• You can pause, skip, or manually advance coupons on the fly.
+      </li>
+    </ol>
+
+    <hr style="border: none; border-bottom: 1px solid var(--border); margin: 40px 0;">
+
+    <!-- Part 5 -->
+    <h2 id="part5">Part 5: Theme Engine & Accessibility Compliance</h2>
+    <p>Vouchora features a state-of-the-art **Unified Dark & Light Theme Engine** equipped with beautiful HSL-balanced glassmorphism styles.</p>
+    
+    <div class="card">
+      <h3 style="margin-top:0; color:#FFF;">O(1) Variable Transitions</h3>
+      <p>Toggling the theme mode instantly shifts all colors across active Chrome tabs in real time with **zero page reloads**. Platform brand colors (e.g. Flipkart Blue, Amazon Orange, BigBasket Green) dynamically recalculate HSL contrast values.</p>
+    </div>
+
+    <div class="alert tip">
+      <div class="alert-title">🎨 WCAG AA Legibility Compliance</div>
+      Badges automatically inherit <code>--platform-accent-text</code> in light theme mode. This ensures high-contrast (ratio > 4.5:1) legible text for light brand accents (like yellow or light-orange) against light backgrounds, making Vouchora accessible for everyone.
+    </div>
+
+    <hr style="border: none; border-bottom: 1px solid var(--border); margin: 40px 0;">
+
+    <!-- FAQ -->
+    <h2 id="part6">Part 6: FAQs & FAQs</h2>
+    
+    <div class="card">
+      <p><strong>Q: The popup header shows a red <code>OFFLINE</code> indicator.</strong>
+      <br><strong>A:</strong> Go to the settings panel (gear icon) and make sure your Sheet URL begins with <code>https://script.google.com/macros/s/</code> and ends in <code>/exec</code>. Also ensure the sync token matches `SYNC_TOKEN` in your script.</p>
+      
+      <p><strong>Q: How do I test the extension without buying anything?</strong>
+      <br><strong>A:</strong> Use the built-in playgrounds! Load <strong><a href="voucher_hub.html">voucher_hub.html</a></strong> to test AI scraping, and load the <strong><a href="mock_redeem_portal.html">mock_redeem_portal.html</a></strong> page to test deep Shadow DOM mapping and iframe batch redemptions.</p>
+      
+      <p><strong>Q: A selector resolved to the wrong input on my page.</strong>
+      <br><strong>A:</strong> Dynamic selectors can change. Simply open the locator configurations panel, click <strong>Configure Locators</strong>, and re-record the flow on the checkout page to re-compute unique semantic selector bindings.</p>
+    </div>
+
+    <h3 style="text-align: center; margin-top: 60px; color:#A7F3D0; font-family:'Outfit', sans-serif; font-size:1.4em;">Enjoy using Vouchora! 🚀</h3>
+  </main>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,1171 @@
+/* 
+ * AutoFill Coupons - Popup Stylesheet
+ * High-fidelity, premium dark theme with glassmorphic elements and purple/indigo accents.
+ * Updated to support AI review editors and sheets configuration UI.
+ */
+
+:root {
+  --bg-base: #0B0A11;
+  --bg-surface: #14121F;
+  --bg-surface-glass: rgba(20, 18, 31, 0.7);
+  --border-glass: rgba(138, 92, 246, 0.15);
+  
+  --primary: #8B5CF6;
+  --primary-hover: #7C3AED;
+  --primary-glow: rgba(139, 92, 246, 0.35);
+  
+  --secondary: #10B981;
+  --secondary-glow: rgba(16, 185, 129, 0.2);
+  
+  --danger: #EF4444;
+  --text-primary: #F3F4F6;
+  --text-secondary: #9CA3AF;
+  --text-muted: #6B7280;
+  
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 8px 16px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.5);
+  
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  
+  --font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 450px;
+  height: 600px;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow: hidden;
+}
+
+/* App Layout Container */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 1px solid var(--border-glass);
+  background: linear-gradient(180deg, rgba(139, 92, 246, 0.05) 0%, rgba(0,0,0,0) 100%);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--primary);
+  filter: drop-shadow(0 0 6px var(--primary-glow));
+}
+
+.brand h1 {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  background: linear-gradient(90deg, #F3F4F6 0%, #C4B5FD 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.active-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(139, 92, 246, 0.08);
+  padding: 4px 8px;
+  border-radius: 20px;
+  border: 1px solid rgba(139, 92, 246, 0.15);
+}
+
+.pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--text-muted);
+  box-shadow: 0 0 8px var(--text-muted);
+}
+
+.pulse-dot.online {
+  background-color: var(--secondary);
+  box-shadow: 0 0 8px var(--secondary);
+  animation: pulse 2s infinite;
+}
+
+.active-status span:last-child {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.active-status span:last-child.online {
+  color: var(--secondary);
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.9); opacity: 0.6; }
+  50% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.6; }
+}
+
+/* Scraper Banner Notification */
+.scraper-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.12) 0%, rgba(99, 102, 241, 0.12) 100%);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  margin: 12px 12px 4px 12px;
+  padding: 10px 14px;
+}
+
+.banner-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 220px;
+}
+
+.banner-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.banner-subtitle {
+  font-size: 9px;
+  color: var(--text-secondary);
+}
+
+/* Navigation Tabs */
+.nav-tabs {
+  display: flex;
+  padding: 0 12px;
+  margin-top: 8px;
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.tab-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-family: var(--font-family);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 10px 0;
+  cursor: pointer;
+  position: relative;
+  transition: var(--transition);
+}
+
+.tab-btn:hover {
+  color: var(--text-primary);
+}
+
+.tab-btn.active {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  background-color: var(--primary);
+  border-radius: 2px;
+  box-shadow: 0 0 8px var(--primary-glow);
+}
+
+/* Content Area & Panels */
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px;
+  position: relative;
+}
+
+.main-content::-webkit-scrollbar {
+  width: 6px;
+}
+.main-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+.main-content::-webkit-scrollbar-thumb {
+  background: var(--border-glass);
+  border-radius: 4px;
+}
+
+.tab-panel {
+  display: none;
+  flex-direction: column;
+  height: 100%;
+}
+
+.tab-panel.active {
+  display: flex;
+}
+
+/* Search / Filter Row */
+.search-filter-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+.search-box {
+  flex: 1;
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  color: var(--text-muted);
+}
+
+.search-box input {
+  width: 100%;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+  padding: 8px 12px 8px 30px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-family);
+  font-size: 12px;
+  outline: none;
+  transition: var(--transition);
+}
+
+.search-box input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-glow);
+}
+
+.btn-icon-only-refresh {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-glass);
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.btn-icon-only-refresh:hover {
+  border-color: var(--primary);
+  color: var(--text-primary);
+  background-color: rgba(139, 92, 246, 0.05);
+}
+
+.btn-icon-only-refresh.spinning svg {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Coupon Lists */
+.coupons-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Coupon Card Styling (Premium Glassmorphism) */
+/* Platform Brand Accents */
+.coupon-card.amazon {
+  --platform-accent: #FF9900;
+  --platform-accent-glow: rgba(255, 153, 0, 0.12);
+  --platform-accent-text: #B35000;
+}
+.coupon-card.amazonfresh {
+  --platform-accent: #10B981;
+  --platform-accent-glow: rgba(16, 185, 129, 0.12);
+  --platform-accent-text: #047857;
+}
+.coupon-card.flipkart {
+  --platform-accent: #2874F0;
+  --platform-accent-glow: rgba(40, 116, 240, 0.12);
+  --platform-accent-text: #1E40AF;
+}
+.coupon-card.zepto {
+  --platform-accent: #7C3AED;
+  --platform-accent-glow: rgba(124, 58, 237, 0.12);
+  --platform-accent-text: #5B21B6;
+}
+.coupon-card.blinkit {
+  --platform-accent: #EAB308;
+  --platform-accent-glow: rgba(234, 179, 8, 0.12);
+  --platform-accent-text: #854D0E;
+}
+.coupon-card.swiggy {
+  --platform-accent: #FC8019;
+  --platform-accent-glow: rgba(252, 128, 25, 0.12);
+  --platform-accent-text: #C2410C;
+}
+.coupon-card.myntra {
+  --platform-accent: #FF3F6C;
+  --platform-accent-glow: rgba(255, 63, 108, 0.12);
+  --platform-accent-text: #C2185B;
+}
+.coupon-card.nykaa {
+  --platform-accent: #FC2779;
+  --platform-accent-glow: rgba(252, 39, 121, 0.12);
+  --platform-accent-text: #B91C56;
+}
+.coupon-card.ajio {
+  --platform-accent: #2F4F4F;
+  --platform-accent-glow: rgba(47, 79, 79, 0.12);
+  --platform-accent-text: #1E293B;
+}
+.coupon-card.bigbasket {
+  --platform-accent: #84C225;
+  --platform-accent-glow: rgba(132, 194, 37, 0.12);
+  --platform-accent-text: #3F700B;
+}
+.coupon-card.bookmyshow {
+  --platform-accent: #DF183C;
+  --platform-accent-glow: rgba(223, 24, 60, 0.12);
+  --platform-accent-text: #A81232;
+}
+.coupon-card.makemytrip {
+  --platform-accent: #0D62AD;
+  --platform-accent-glow: rgba(13, 98, 173, 0.12);
+  --platform-accent-text: #0B467D;
+}
+.coupon-card.uber {
+  --platform-accent: #111827;
+  --platform-accent-glow: rgba(17, 24, 39, 0.12);
+  --platform-accent-text: #111827;
+}
+.coupon-card.ola {
+  --platform-accent: #A6C307;
+  --platform-accent-glow: rgba(166, 195, 7, 0.12);
+  --platform-accent-text: #526E05;
+}
+.coupon-card.dominos {
+  --platform-accent: #006491;
+  --platform-accent-glow: rgba(0, 100, 145, 0.12);
+  --platform-accent-text: #004D70;
+}
+.coupon-card.starbucks {
+  --platform-accent: #00704A;
+  --platform-accent-glow: rgba(0, 112, 74, 0.12);
+  --platform-accent-text: #005035;
+}
+.coupon-card.croma {
+  --platform-accent: #007E7A;
+  --platform-accent-glow: rgba(0, 126, 122, 0.12);
+  --platform-accent-text: #005B58;
+}
+.coupon-card.reliancedigital {
+  --platform-accent: #005B9C;
+  --platform-accent-glow: rgba(0, 91, 156, 0.12);
+  --platform-accent-text: #004481;
+}
+.coupon-card.decathlon {
+  --platform-accent: #0082C3;
+  --platform-accent-glow: rgba(0, 130, 195, 0.12);
+  --platform-accent-text: #005A87;
+}
+.coupon-card.tatacliq {
+  --platform-accent: #E72065;
+  --platform-accent-glow: rgba(231, 32, 101, 0.12);
+  --platform-accent-text: #A81143;
+}
+.coupon-card.generic {
+  --platform-accent: var(--primary);
+  --platform-accent-glow: var(--primary-glow);
+  --platform-accent-text: var(--primary);
+}
+
+.coupon-card {
+  /* Default brand accent variables for unstyled platforms */
+  --platform-accent: var(--primary);
+  --platform-accent-glow: var(--primary-glow);
+  --platform-accent-text: var(--primary);
+
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-surface-glass);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  position: relative;
+  transition: var(--transition);
+  overflow: hidden;
+}
+
+.coupon-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 4px;
+  background: var(--platform-accent);
+}
+
+.coupon-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--platform-accent);
+  box-shadow: 0 8px 16px var(--platform-accent-glow);
+}
+
+.coupon-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 4px;
+}
+
+.coupon-row-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.platform-badge {
+  font-size: 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--platform-accent-glow) !important;
+  color: var(--platform-accent) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+.coupon-value {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.coupon-code-container {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.coupon-code {
+  font-family: monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #E0E7FF;
+}
+
+.coupon-pin-tag {
+  font-size: 9px;
+  font-family: monospace;
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--secondary);
+  border: 1px solid rgba(16, 185, 129, 0.15);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.coupon-meta {
+  font-size: 9.5px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* Coupon Actions */
+.coupon-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-btn:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+}
+
+.action-btn.copy:hover {
+  color: var(--secondary);
+}
+
+.action-btn.delete:hover {
+  color: var(--danger);
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+/* Form Styles */
+.coupon-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-glass);
+  padding: 14px;
+  border-radius: var(--radius-lg);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+input, select {
+  background-color: var(--bg-base);
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-family);
+  font-size: 12px;
+  outline: none;
+  transition: var(--transition);
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+input:focus, select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-glow);
+}
+
+/* Buttons */
+.btn {
+  font-family: var(--font-family);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: var(--transition);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #FFF;
+  box-shadow: 0 4px 12px var(--primary-glow);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border-glass);
+  color: var(--text-secondary);
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 10px;
+  border-radius: var(--radius-sm);
+}
+
+.btn-text {
+  background: none;
+  border: none;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 8px;
+}
+
+.btn-danger {
+  color: var(--danger);
+}
+
+.btn-danger:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+/* AI REVIEW OVERLAY CONTAINER */
+.ai-review-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(10, 8, 18, 0.96);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  z-index: 1000;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 0.25s ease;
+}
+
+.ai-review-container.hidden {
+  display: none !important;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.review-header h3 {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.badge-ai {
+  font-size: 9px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%);
+  color: #FFF;
+  padding: 3px 8px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px var(--primary-glow);
+}
+
+.review-description {
+  font-size: 10px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.review-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-right: 4px;
+}
+
+/* Scrollbar review list */
+.review-list::-webkit-scrollbar {
+  width: 4px;
+}
+.review-list::-webkit-scrollbar-thumb {
+  background: var(--border-glass);
+  border-radius: 2px;
+}
+
+/* Edit review card fields */
+.review-item-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 12px;
+  position: relative;
+}
+
+.review-item-card.rejected {
+  opacity: 0.35;
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.review-card-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.review-card-row:last-child {
+  margin-bottom: 0;
+}
+
+.review-field-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.review-field-group label {
+  font-size: 8px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.review-field-group input, .review-field-group select {
+  padding: 6px 8px;
+  font-size: 11px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-base);
+  border: 1px solid var(--border-glass);
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.btn-reject-card {
+  align-self: flex-end;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.15);
+  color: var(--danger);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  padding: 6px 10px;
+  font-size: 10px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.btn-reject-card:hover {
+  background: var(--danger);
+  color: white;
+}
+
+.review-footer-actions {
+  display: flex;
+  gap: 12px;
+  border-top: 1px solid var(--border-glass);
+  padding-top: 12px;
+}
+
+.review-footer-actions .btn {
+  flex: 1;
+}
+
+/* History Specific Styles */
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.history-header h2 {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Empty & Loading States */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 32px;
+  margin-bottom: 12px;
+  opacity: 0.7;
+}
+
+.empty-state p {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.empty-state span {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  max-width: 220px;
+}
+
+/* Toast System */
+.toast {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%) translateY(0);
+  background-color: #1E1B4B;
+  border: 1px solid var(--primary);
+  color: #EEF2F6;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  z-index: 10000;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.toast.hidden {
+  transform: translateX(-50%) translateY(20px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Actions Row (Open Sidebar + AI Scrape Page in single row) */
+.action-buttons-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 0 12px;
+  width: 100%;
+}
+
+.action-buttons-row .btn {
+  flex: 1;
+}
+
+/* Tooltip Container */
+.scrape-tooltip-container {
+  position: relative;
+  flex: 1;
+  display: flex;
+}
+
+.scrape-tooltip-container .btn {
+  width: 100%;
+}
+
+/* Tooltip text styling */
+.scrape-tooltip-container .tooltip-text {
+  visibility: hidden;
+  width: 220px;
+  background-color: #14121F;
+  border: 1px solid var(--border-glass);
+  color: #FFF;
+  text-align: center;
+  border-radius: var(--radius-md);
+  padding: 8px 10px;
+  position: absolute;
+  z-index: 1000;
+  bottom: 125%; /* Position above the button */
+  right: 0;
+  transform: translateY(4px);
+  font-size: 10px;
+  line-height: 1.4;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+
+/* Tooltip Arrow */
+.scrape-tooltip-container .tooltip-text::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 100px;
+  margin-right: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: #14121F transparent transparent transparent;
+}
+
+/* Show the tooltip on hover */
+.scrape-tooltip-container:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom Toggle Switch Settings Control */
+.switch-toggle {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.switch-toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider-toggle {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--bg-base);
+  border: 1px solid var(--border-glass);
+  transition: .3s;
+  border-radius: 20px;
+}
+
+.slider-toggle:before {
+  position: absolute;
+  content: "";
+  height: 12px;
+  width: 12px;
+  left: 3px;
+  bottom: 3px;
+  background-color: var(--text-secondary);
+  transition: .3s;
+  border-radius: 50%;
+}
+
+.switch-toggle input:checked + .slider-toggle {
+  background-color: rgba(139, 92, 246, 0.2);
+  border-color: var(--primary);
+}
+
+.switch-toggle input:checked + .slider-toggle:before {
+  transform: translateX(16px);
+  background-color: var(--primary);
+  box-shadow: 0 0 6px var(--primary);
+}
+
+/* LIGHT THEME DESIGN OVERRIDES (Premium Glassmorphism with Perfect WCAG Contrast) */
+html.light-theme {
+  --bg-base: #F3F4F6;
+  --bg-surface: #FFFFFF;
+  --bg-surface-glass: rgba(255, 255, 255, 0.75);
+  --border-glass: rgba(139, 92, 246, 0.25);
+  
+  --primary: #6D28D9;
+  --primary-hover: #5B21B6;
+  --secondary: #047857;
+  
+  --text-primary: #1F2937;
+  --text-secondary: #374151;
+  --text-muted: #5F6368;
+  
+  --primary-glow: rgba(109, 40, 217, 0.15);
+  --secondary-glow: rgba(4, 120, 87, 0.1);
+}
+
+/* Header Brand Title Gradient Override */
+html.light-theme .brand h1 {
+  background: linear-gradient(90deg, #1F2937 0%, #6D28D9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* AI Scrape Page Hardcoded Color Override */
+html.light-theme #btn-quick-scrape {
+  color: #6D28D9 !important;
+  background-color: rgba(109, 40, 217, 0.06) !important;
+  border-color: rgba(109, 40, 217, 0.25) !important;
+}
+
+html.light-theme #btn-quick-scrape:hover {
+  background-color: rgba(109, 40, 217, 0.12) !important;
+  color: #5B21B6 !important;
+}
+
+/* Google AI Studio Link Override */
+html.light-theme .btn-get-key {
+  color: #6D28D9 !important;
+}
+
+html.light-theme .btn-get-key:hover {
+  color: #5B21B6 !important;
+}
+
+/* Toggle Switch Settings Containers */
+html.light-theme .form-group-toggle {
+  background-color: rgba(0, 0, 0, 0.02) !important;
+  border-color: rgba(109, 40, 217, 0.12) !important;
+}
+
+/* Navigation Tabs */
+html.light-theme .tab-btn {
+  color: var(--text-secondary);
+}
+
+html.light-theme .tab-btn:hover {
+  color: var(--text-primary);
+}
+
+html.light-theme .tab-btn.active {
+  color: var(--primary);
+}
+
+/* Active Coupon Custom Elements */
+html.light-theme .coupon-code {
+  color: #4338CA; /* Deep indigo for clean contrast in light mode */
+}
+
+html.light-theme .coupon-pin-tag {
+  background: rgba(4, 120, 87, 0.06) !important;
+  border-color: rgba(4, 120, 87, 0.15) !important;
+  color: #047857 !important;
+}
+
+html.light-theme .btn-outline {
+  color: var(--text-primary);
+  background: rgba(0, 0, 0, 0.02);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+html.light-theme .btn-outline:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text-primary);
+}
+
+html.light-theme .coupon-card {
+  background-color: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+html.light-theme .coupon-card:hover {
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.1);
+}
+
+html.light-theme .coupon-card::before {
+  opacity: 0.85;
+}
+
+/* Platform Badges High Contrast Overrides */
+html.light-theme .platform-badge {
+  background: var(--platform-accent-glow) !important;
+  color: var(--platform-accent-text) !important;
+  border: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Settings Form elements */
+html.light-theme .slider-toggle {
+  background-color: #E5E7EB;
+}
+
+html.light-theme .slider-toggle:before {
+  background-color: #9CA3AF;
+}
+
+html.light-theme .switch-toggle input:checked + .slider-toggle {
+  background-color: rgba(109, 40, 217, 0.15);
+}
+
+html.light-theme .coupon-form {
+  background-color: #FFFFFF;
+}
+
+html.light-theme .active-status {
+  background: rgba(109, 40, 217, 0.04);
+}
+
+html.light-theme .search-box input {
+  background-color: #FFFFFF;
+}
+
+html.light-theme .btn-icon-only-refresh {
+  background-color: #FFFFFF;
+}
+
+/* AI Verification and Editor overlays */
+html.light-theme .ai-review-container {
+  background-color: rgba(243, 244, 246, 0.98);
+}
+
+html.light-theme .review-item-card {
+  background-color: #FFFFFF;
+}
+
+html.light-theme .review-field-group label {
+  color: #5F6368 !important;
+}
+
+html.light-theme .review-field-group input, 
+html.light-theme .review-field-group select {
+  background-color: #F3F4F6;
+  color: #1F2937;
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+html.light-theme .toast {
+  background-color: #FFFFFF;
+  border-color: var(--primary);
+  color: var(--text-primary);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}

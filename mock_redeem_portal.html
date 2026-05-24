@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vouchora Redemption Lab - Batch Redeem Sandbox</title>
+  
+  <!-- Modern Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #07060B;
+      --card-bg: rgba(18, 17, 28, 0.75);
+      --border: rgba(139, 92, 246, 0.15);
+      --border-glow: rgba(139, 92, 246, 0.4);
+      --text: #F3F4F6;
+      --text-dim: #9CA3AF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 5% 10%, rgba(139, 92, 246, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 95% 85%, rgba(99, 102, 241, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.02) 0%, transparent 50%);
+      background-attachment: fixed;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    /* Header Styling */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #10B981 0%, #8B5CF6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(139, 92, 246, 0.25);
+    }
+
+    .brand-logo svg {
+      width: 24px;
+      height: 24px;
+      color: white;
+    }
+
+    .brand-text h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #FFF 0%, #A7F3D0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-text p {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 1px;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      color: #C4B5FD;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      border-radius: 12px;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: rgba(139, 92, 246, 0.1);
+      border-color: var(--border-glow);
+      color: #FFF;
+      transform: translateY(-1px);
+    }
+
+    /* Lab Info Banner */
+    .lab-banner {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+      border: 1px solid rgba(139, 92, 246, 0.25);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 30px;
+      backdrop-filter: blur(10px);
+      line-height: 1.5;
+    }
+
+    .lab-banner h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #FFF;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lab-banner p {
+      font-size: 12.5px;
+      color: var(--text-dim);
+    }
+    
+    .lab-banner ul {
+      margin-left: 20px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: #C4B5FD;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Sandboxes Grid */
+    .sandbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    @media (max-width: 768px) {
+      .sandbox-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sandbox-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      backdrop-filter: blur(15px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .sandbox-card:hover {
+      border-color: var(--border-glow);
+      box-shadow: 0 12px 30px rgba(139, 92, 246, 0.08);
+    }
+
+    .card-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-desc {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+
+    /* Console Logger Box */
+    .console-card {
+      background: rgba(5, 4, 8, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .console-header {
+      display: flex;
+      justify-between: space-between;
+      align-items: center;
+    }
+
+    .console-title-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .console-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .console-indicator {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 10px #10B981;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.5; box-shadow: 0 0 5px #10B981; }
+      50% { opacity: 1; box-shadow: 0 0 15px #10B981; }
+      100% { opacity: 0.5; box-shadow: 0 0 5px #10B981; }
+    }
+
+    .clear-btn {
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      color: #FCA5A5;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .clear-btn:hover {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: #EF4444;
+      color: #FFF;
+    }
+
+    .console-box {
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 12px;
+      padding: 16px;
+      font-family: monospace;
+      font-size: 12px;
+      height: 200px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .log-entry {
+      display: flex;
+      gap: 12px;
+      line-height: 1.4;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+      padding-bottom: 6px;
+    }
+
+    .log-time {
+      color: var(--text-dim);
+      flex-shrink: 0;
+    }
+
+    .log-source {
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+      text-transform: uppercase;
+      height: fit-content;
+    }
+
+    .log-source.shadow-dom {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34D399;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .log-source.iframe {
+      background: rgba(99, 102, 241, 0.15);
+      color: #818CF8;
+      border: 1px solid rgba(99, 102, 241, 0.2);
+    }
+
+    .log-text {
+      color: #E5E7EB;
+    }
+
+    .log-text span {
+      color: #FBBF24;
+      font-weight: 600;
+    }
+
+    .empty-logs {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Vouchora Redemption Lab</h1>
+          <p>Mock Checkout Sandbox designed for testing deep Shadow DOM and Iframe Auto-Redeem sequences.</p>
+        </div>
+      </div>
+      
+      <a href="voucher_hub.html" class="nav-btn">
+        <svg viewBox="0 0 24 24" fill="none" width="14" height="14" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        Voucher Hub
+      </a>
+    </header>
+
+    <!-- Lab Banner -->
+    <div class="lab-banner">
+      <h2>🧪 Batch Redemption Sandbox Ready</h2>
+      <p>This sandbox provides two distinct checkout forms built with modern web isolation structures. Use them to verify that the Vouchora sequential macro recorder and automated typing actions are correctly operating across borders:</p>
+      <ul>
+        <li><b>Shadow DOM sandbox</b> isolates fields inside a shadow boundary. Vouchora crosses this via deep-piercing traversal selectors.</li>
+        <li><b>Iframe sandbox</b> hosts inputs in a separate nested same-origin document. Vouchora mounts a dedicated instance inside it due to its all-frame scope.</li>
+      </ul>
+      <p style="margin-top: 8px;"><b>How to test:</b> Open the sidebar, hit <b>"Record Checkout Flow"</b>, click sequentially on the Code input, the PIN input, and the Apply button of either gateway. Save the sequence, tick the coupons you want to test in the wallet, and click <b>"Redeem Selected"</b>!</p>
+    </div>
+
+    <!-- Sandboxes Grid -->
+    <div class="sandbox-grid">
+      
+      <!-- Card A: Shadow DOM -->
+      <div class="sandbox-card">
+        <div class="card-meta">
+          <div class="card-title">
+            <span style="color:#10B981;">📦</span> Shadow DOM Sandbox
+          </div>
+          <div class="card-desc">
+            Inputs are contained entirely inside a Shadow Root (mode: 'open'). The extension detects these elements using composite path hover mapping.
+          </div>
+        </div>
+        <shadow-checkout-form id="shadow-sandbox"></shadow-checkout-form>
+      </div>
+
+      <!-- Card B: Iframe -->
+      <div class="sandbox-card">
+        <div class="card-meta">
+          <div class="card-title">
+            <span style="color:#6366F1;">🔲</span> Same-Origin Iframe Sandbox
+          </div>
+          <div class="card-desc">
+            Inputs reside in a separate frame loaded from `mock_iframe_checkout.html`. Vouchora's multiple-frame injection matches and recovers state automatically.
+          </div>
+        </div>
+        <iframe src="mock_iframe_checkout.html" id="iframe-sandbox" style="width:100%; height:270px; border:none; border-radius:12px;"></iframe>
+      </div>
+
+    </div>
+
+    <!-- Log Console -->
+    <div class="console-card">
+      <div class="console-header">
+        <div class="console-title-row">
+          <div class="console-title">
+            <span class="console-indicator"></span> Redemption Console Monitor
+          </div>
+          <div style="font-size:11px; color:var(--text-dim);">Shows real-time submission logs sent from both portals below.</div>
+        </div>
+        <button class="clear-btn" id="btn-clear-logs">Clear Monitor</button>
+      </div>
+      
+      <div class="console-box" id="log-console">
+        <div class="empty-logs" id="empty-logs-text">Waiting for vouchers to be applied...</div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Custom elements definition for Shadow DOM Gateway
+    class ShadowCheckoutForm extends HTMLElement {
+      constructor() {
+        super();
+        const shadow = this.attachShadow({ mode: 'open' });
+        
+        const style = document.createElement('style');
+        style.textContent = `
+          :host {
+            display: block;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+          }
+          .form-container {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+          }
+          .form-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #34D399;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 2px;
+          }
+          .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+          }
+          label {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #9CA3AF;
+            letter-spacing: 0.5px;
+          }
+          input {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 10px 14px;
+            color: #FFF;
+            font-size: 13px;
+            font-family: monospace;
+            letter-spacing: 0.5px;
+            transition: all 0.2s;
+          }
+          input:focus {
+            outline: none;
+            border-color: #34D399;
+            box-shadow: 0 0 10px rgba(52, 211, 153, 0.2);
+          }
+          button {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            border: none;
+            border-radius: 8px;
+            color: #FFF;
+            padding: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+          }
+          button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+          }
+          button:active {
+            transform: translateY(1px);
+          }
+          .success-message {
+            color: #34D399;
+            font-size: 11px;
+            font-weight: 600;
+            text-align: center;
+            margin-top: 4px;
+            display: none;
+          }
+        `;
+
+        const container = document.createElement('div');
+        container.className = 'form-container';
+        container.innerHTML = `
+          <div class="form-title">
+            <svg viewBox="0 0 24 24" fill="none" width="16" height="16" stroke="currentColor" stroke-width="2.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+            Shadow Checkout Instance
+          </div>
+          <div class="input-group">
+            <label for="gc-code">Voucher Code</label>
+            <input type="text" id="gc-code" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off">
+          </div>
+          <div class="input-group">
+            <label for="gc-pin">Security PIN</label>
+            <input type="text" id="gc-pin" placeholder="Enter 4-Digit PIN" autocomplete="off">
+          </div>
+          <button id="btn-apply-shadow">Apply & Validate</button>
+          <div class="success-message" id="shadow-success">Voucher Applied Successfully!</div>
+        `;
+
+        shadow.appendChild(style);
+        shadow.appendChild(container);
+
+        // Expose shadow root globally for isolated world extensions/testing
+        this._shadowRoot = shadow;
+
+        // Pierce isolated world shadow DOM security for Vouchora extension picker!
+        const forwardEvent = (e, type) => {
+          const clonedEvent = new CustomEvent(type, {
+            bubbles: true,
+            composed: true,
+            detail: { composedTarget: e.target }
+          });
+          this.dispatchEvent(clonedEvent);
+        };
+
+        shadow.addEventListener('mouseover', (e) => {
+          if (e.detail && e.detail.composedTarget) return;
+          e.stopPropagation();
+          forwardEvent(e, 'mouseover');
+        });
+
+        shadow.addEventListener('mouseout', (e) => {
+          if (e.detail && e.detail.composedTarget) return;
+          e.stopPropagation();
+          forwardEvent(e, 'mouseout');
+        });
+
+        shadow.addEventListener('click', (e) => {
+          if (e.detail && e.detail.composedTarget) return;
+          e.stopPropagation();
+          forwardEvent(e, 'click');
+        });
+
+        const btn = shadow.querySelector('#btn-apply-shadow');
+        const codeIn = shadow.querySelector('#gc-code');
+        const pinIn = shadow.querySelector('#gc-pin');
+        const successMsg = shadow.querySelector('#shadow-success');
+
+        btn.addEventListener('click', () => {
+          const code = codeIn.value.trim();
+          const pin = pinIn.value.trim();
+          
+          if (!code) {
+            alert('Please enter a voucher code!');
+            return;
+          }
+
+          // Emit bubbling, composed event so that parent frame can catch it
+          const submitEvent = new CustomEvent('voucher-submitted', {
+            bubbles: true,
+            composed: true,
+            detail: {
+              source: 'Shadow DOM',
+              code: code,
+              pin: pin
+            }
+          });
+          this.dispatchEvent(submitEvent);
+
+          // Success notification UI
+          successMsg.textContent = `Applied: ${code} (${pin || 'No PIN'})`;
+          successMsg.style.display = 'block';
+          
+          setTimeout(() => {
+            codeIn.value = '';
+            pinIn.value = '';
+            successMsg.style.display = 'none';
+          }, 2000);
+        });
+      }
+    }
+    customElements.define('shadow-checkout-form', ShadowCheckoutForm);
+
+    // Logging controller
+    const logConsole = document.getElementById('log-console');
+    const emptyLogsText = document.getElementById('empty-logs-text');
+    const btnClearLogs = document.getElementById('btn-clear-logs');
+
+    function appendLog(source, code, pin) {
+      const emptyLog = document.getElementById('empty-logs-text');
+      if (emptyLog) {
+        emptyLog.remove();
+      }
+
+      const now = new Date();
+      const timeStr = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}:${now.getSeconds().toString().padStart(2, '0')}`;
+      
+      const entry = document.createElement('div');
+      entry.className = 'log-entry';
+      
+      const sourceClass = source.toLowerCase().replace(' ', '-');
+      
+      entry.innerHTML = `
+        <span class="log-time">[${timeStr}]</span>
+        <span class="log-source ${sourceClass}">${source}</span>
+        <span class="log-text">Processed voucher code: <span>${code}</span> ${pin ? `with security PIN: <span>${pin}</span>` : '(No PIN)'}</span>
+      `;
+
+      logConsole.appendChild(entry);
+      logConsole.scrollTop = logConsole.scrollHeight;
+    }
+
+    // 1. Catch bubbling, composed events from Shadow DOM
+    document.addEventListener('voucher-submitted', (e) => {
+      const { source, code, pin } = e.detail;
+      appendLog(source, code, pin);
+    });
+
+    // 2. Catch messages sent from Iframe
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'VOUCHER_SUBMITTED') {
+        const { source, code, pin } = e.data;
+        appendLog(source, code, pin);
+      }
+    });
+
+    // 3. Clear logs
+    btnClearLogs.addEventListener('click', () => {
+      logConsole.innerHTML = '<div class="empty-logs" id="empty-logs-text">Waiting for vouchers to be applied...</div>';
+    });
+  </script>
+</body>
+</html>
